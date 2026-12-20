@@ -12,3 +12,5 @@ test("redacts common sensitive patterns",()=>{const result=redactText("contact m
 test("rejects non-string parser input",()=>{assert.throws(()=>parseLog(null),TypeError);});
 test("redacts unusual credential labels and quoted values",()=>{const input='passphrase => "odd format secret phrase"\nclient_secret: abc-XYZ-1234567890';const result=redactText(input);assert.doesNotMatch(result.text,/odd format secret phrase|abc-XYZ-1234567890/);assert.ok(result.replacements>=2);});
 test("redacts private key blocks and JWT-like values",()=>{const input='-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASC\n-----END PRIVATE KEY-----\neyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.signaturevalue123456';const result=redactText(input);assert.doesNotMatch(result.text,/MIIEvQIB|eyJhbGci/);assert.ok(result.replacements>=2);});
+
+test("searches entries by their originating file name",()=>{const entries=parseLog("INFO: ready").map(entry=>({...entry,fileName:"worker-service.log"}));assert.equal(filterEntries(entries,{query:"worker-service"}).length,1);});
