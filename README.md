@@ -2,7 +2,7 @@
 
 **Make sense of what happened.**
 
-Logloom is a local-first log analysis workspace. Drop in a system or application log and quickly search, filter, inspect event patterns, and prepare a redacted report.
+Logloom is a local-first log analysis workspace. Drop in one or several system or application logs and quickly search, filter, inspect event patterns, and prepare a redacted report.
 
 ## Why Logloom?
 
@@ -18,7 +18,7 @@ Logs are useful right up until you need to read thousands of them. Logloom turns
 ## Use it
 
 1. Open the [Logloom app](https://renner-prox.github.io/logloom/).
-2. Drop a .log, .txt, .out, .json, or .csv text file, or paste log text.
+2. Drop or select multiple .log, .txt, .out, .json, or .csv text files at once, or paste log text.
 3. Filter by severity or press / to focus the search field.
 4. Select an event for its full details.
 5. Export a redacted text report of the current filtered results.
@@ -57,7 +57,7 @@ Unrecognized lines are still searchable and retained. Timestamp parsing is best-
 
 Log files are read with the browser File API and processed in memory. There is no upload endpoint, analytics, remote font, or third-party runtime dependency.
 
-The report export applies best-effort redaction for common email addresses, IPv4 addresses, bearer tokens, credential-like key/value pairs, and long hexadecimal identifiers. **Redaction is not a guarantee of anonymity.** Review exported reports before sharing them; secrets can appear in formats that automated patterns do not recognize.
+The report export applies best-effort pattern and heuristic redaction for email addresses, IPv4 addresses, bearer tokens, credential assignments (including less common labels), private-key blocks, JWT-like values, and high-entropy token-like strings. Export asks for confirmation and labels the result as requiring review. **This is not a data-loss-prevention system and cannot guarantee that secrets are found.** Unknown passwords, low-entropy secrets, unusual encodings, and values without recognizable context may still pass through. Review the entire exported report before sharing it.
 
 Clearing the workspace removes the active entries from app state. Closing the tab also clears the in-memory workspace.
 
