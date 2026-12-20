@@ -14,3 +14,8 @@ test("redacts unusual credential labels and quoted values",()=>{const input='pas
 test("redacts private key blocks and JWT-like values",()=>{const input='-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASC\n-----END PRIVATE KEY-----\neyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.signaturevalue123456';const result=redactText(input);assert.doesNotMatch(result.text,/MIIEvQIB|eyJhbGci/);assert.ok(result.replacements>=2);});
 
 test("searches entries by their originating file name",()=>{const entries=parseLog("INFO: ready").map(entry=>({...entry,fileName:"worker-service.log"}));assert.equal(filterEntries(entries,{query:"worker-service"}).length,1);});
+
+test("credential redaction preserves following log fields",()=>{const input="password=secret123 user=ren host=workstation status=ready";const result=redactText(input);assert.equal(result.text,"password=[REDACTED] user=[REDACTED] host=[REDACTED] status=ready");});
+test("redacts compressed IPv6 addresses",()=>{const result=redactText("peer connected from 2001:db8::1 successfully");assert.match(result.text,/\[REDACTED\]/);assert.doesNotMatch(result.text,/2001:db8::1/);});
+test("redacts labeled usernames",()=>{const result=redactText("username=ren role=admin");assert.equal(result.text,"username=[REDACTED] role=admin");});
+test("redacts labeled hostnames",()=>{const result=redactText("hostname=build-agent-07 status=online");assert.equal(result.text,"hostname=[REDACTED] status=online");});
