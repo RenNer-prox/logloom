@@ -1,0 +1,13 @@
+{
+  "name": "logloom",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first log analysis workspace",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
